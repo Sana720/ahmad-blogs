@@ -64,7 +64,7 @@ export default async function Home({ searchParams }: HomeProps) {
               <section className="mt-12">
                 <div className="rounded-xl overflow-hidden shadow bg-white">
                   {featured.image && (
-                    <div className="relative w-full max-w-full overflow-hidden bg-[#f4f4f4]" style={{ aspectRatio: '16/7' }}>
+                    <div className="relative w-full max-w-full overflow-hidden bg-[#f4f4f4]" style={{ aspectRatio: '16/9' }}>
                       <Image
                         src={featured.image || "/placeholder.png"}
                         alt={featured.title}
@@ -132,7 +132,7 @@ export default async function Home({ searchParams }: HomeProps) {
                       <div className="absolute top-0 left-0 z-10 bg-[#3CB371] text-white text-xs font-bold px-3 py-1 rounded-br-xl">Guest Post</div>
                     )}
                     {post.image && (
-                      <div className="relative w-full max-w-full overflow-hidden bg-[#f4f4f4]" style={{ aspectRatio: '16/7' }}>
+                      <div className="relative w-full max-w-full overflow-hidden bg-[#f4f4f4]" style={{ aspectRatio: '16/9' }}>
                         <Image
                           src={post.image || "/placeholder.png"}
                           alt={post.title}
