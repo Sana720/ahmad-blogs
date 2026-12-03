@@ -314,9 +314,14 @@ export default async function ProductDetailPage({ params }: Props) {
               </span>
               <span className="text-xs text-gray-400 block mt-2 font-medium">
                 {product.pricingType === "Freemium"
-                  ? "Install the free version from Chrome Web Store & upgrade anytime."
+                  ? "Monthly $1.99 • Yearly $4.99 • Lifetime $9.99 (One-Time Payment)"
                   : "Includes lifetime access & free updates"}
               </span>
+            </div>
+
+            {/* CTAs */}
+            <div className="mb-6">
+              <PurchaseCTA product={product} priceStr={priceStr} plans={plans} />
             </div>
 
             <div className="mb-6 bg-green-50/80 border border-green-200/60 rounded-xl p-3.5 flex items-start sm:items-center gap-3">
@@ -330,9 +335,6 @@ export default async function ProductDetailPage({ params }: Props) {
                 <p className="text-xs text-gray-500 font-medium mt-0.5">Not satisfied? Get a full refund within 7 days of purchase.</p>
               </div>
             </div>
-
-            {/* CTAs */}
-            <PurchaseCTA product={product} priceStr={priceStr} plans={plans} />
           </div>
         </div>
 
@@ -349,7 +351,22 @@ export default async function ProductDetailPage({ params }: Props) {
 
             <h3 className="text-xl font-bold text-[#232946] mb-4">Key Features</h3>
             <ul className="space-y-3 mb-8">
-              {product.features.map((feature, idx) => (
+              {(id === "google-chrome-profile-lock"
+                ? [
+                    "Password-Protected Chrome Profile (SHA-256 Encrypted Local Storage)",
+                    "One-Click & Hotkey Browser Lock (Ctrl+Shift+L / Cmd+Shift+L)",
+                    "Mandatory Security Question Recovery & Auto-Reset Safety Net (1, 2, 3, or 7 Days — unlocks safely without losing bookmarks or history)",
+                    "Panic / Decoy Mode (Ctrl+Shift+X / Cmd+Shift+X) (PRO) — Force-mutes all playing audio/video tabs, minimizes browser windows, and hides behind a customizable neutral decoy screen (Session Paused, System Maintenance, Meeting Notes, or custom message)",
+                    "Lock on Windows/Mac Lock & System Sleep (PRO) — Automatically locks Chrome when you lock your PC (Win+L) or close your laptop lid",
+                    "Lock on Browser Minimize (PRO) — Locks immediately when Chrome is minimized",
+                    "Auto-Mute on Lock (Customizable in PRO) — Silences YouTube, Spotify, and meetings upon lock",
+                    "Instant Intruder Alert & Security Audit Logs (PRO) — Real-time red badge, on-screen alert, and exact failed password attempt timestamps",
+                    "Website / Domain Lock Protection (PRO) — Require master password before opening sensitive websites",
+                    "Custom Auto-Lock Timers (15m, 30m, Custom, or Off) (PRO)",
+                    "Premium Lock Screen Themes (PRO) — Dark Glassmorphism, Sunset Gold, Deep Ocean & more",
+                  ]
+                : product.features
+              ).map((feature, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-base text-[#555]">
                   <svg className="w-5.5 h-5.5 text-[#3CB371] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -360,23 +377,50 @@ export default async function ProductDetailPage({ params }: Props) {
             </ul>
 
             {/* FAQs */}
-            {product.faqs.length > 0 && (
-              <div className="border-t border-gray-100 pt-8">
-                <h3 className="text-xl font-bold text-[#232946] mb-6">Frequently Asked Questions</h3>
-                <div className="space-y-6">
-                  {product.faqs.map((faq, idx) => (
-                    <div key={idx} className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-                      <h4 className="font-extrabold text-[#232946] text-base mb-2">
-                        {faq.question}
-                      </h4>
-                      <p className="text-[#666] text-sm leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  ))}
+            {(() => {
+              const displayFaqs =
+                id === "google-chrome-profile-lock"
+                  ? [
+                      ...product.faqs.map((faq) =>
+                        faq.question.toLowerCase().includes("included in the pro version")
+                          ? {
+                              ...faq,
+                              answer:
+                                "PRO unlocks Panic / Decoy Mode (Ctrl+Shift+X), Lock on Windows/Mac Lock & System Sleep, Lock on Browser Minimize, Custom Auto-Lock Timers (15m, 30m, Custom, or Off), Website / Domain Lock protection, Premium Lock Screen Themes, Intruder Alert timestamps, and full Security Audit Logs.",
+                            }
+                          : faq
+                      ),
+                      {
+                        question: "Can Chrome lock automatically when I lock my Windows PC (Win + L)?",
+                        answer:
+                          "Yes! Enable 'Lock on System Sleep' under Advanced Triggers in the PRO version, and Chrome locks automatically whenever you lock Windows or put your computer to sleep.",
+                      },
+                      {
+                        question: "How do I receive and activate my PRO license key?",
+                        answer:
+                          "Your license key is delivered immediately after checkout. Open the Profile Lock extension popup, paste your key, and click Verify to unlock all PRO features instantly.",
+                      },
+                    ]
+                  : product.faqs;
+
+              return displayFaqs.length > 0 ? (
+                <div className="border-t border-gray-100 pt-8">
+                  <h3 className="text-xl font-bold text-[#232946] mb-6">Frequently Asked Questions</h3>
+                  <div className="space-y-6">
+                    {displayFaqs.map((faq, idx) => (
+                      <div key={idx} className="bg-gray-50 rounded-xl p-5 border border-gray-100">
+                        <h4 className="font-extrabold text-[#232946] text-base mb-2">
+                          {faq.question}
+                        </h4>
+                        <p className="text-[#666] text-sm leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : null;
+            })()}
           </div>
 
           {/* Sidebar specs */}
@@ -384,10 +428,20 @@ export default async function ProductDetailPage({ params }: Props) {
             <h3 className="text-lg font-extrabold text-[#232946] mb-4">Specifications</h3>
             
             <dl className="space-y-4 text-sm">
-              <div>
-                <dt className="text-gray-400 font-medium">Built With</dt>
+              {id === "google-chrome-profile-lock" && (
+                <div>
+                  <dt className="text-gray-400 font-medium">Version</dt>
+                  <dd className="font-bold text-[#232946] mt-1">v1.24 (Updated Dec 2026)</dd>
+                </div>
+              )}
+
+              <div className={id === "google-chrome-profile-lock" ? "pt-4 border-t border-gray-200/60" : ""}>
+                <dt className="text-gray-400 font-medium">Tech Stack</dt>
                 <dd className="flex flex-wrap gap-1.5 mt-2">
-                  {product.techStack.map((tech) => (
+                  {(id === "google-chrome-profile-lock"
+                    ? ["JavaScript (Manifest V3)", "Tailwind CSS", "Chrome Storage & Idle APIs"]
+                    : product.techStack
+                  ).map((tech) => (
                     <span key={tech} className="bg-white border border-gray-100 text-xs font-semibold px-2.5 py-1 rounded-md text-gray-600">
                       {tech}
                     </span>

@@ -65,6 +65,19 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
     <>
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row gap-3 items-stretch w-full">
+          {product.purchaseUrl && (
+            <button
+              onClick={handlePurchaseClick}
+              className="flex-1 flex items-center justify-center gap-2 text-center px-4 py-3 sm:py-3.5 text-[14px] sm:text-base font-extrabold rounded-full transition-all cursor-pointer bg-[#3CB371] hover:bg-[#2e945b] text-white shadow-md whitespace-nowrap"
+            >
+              <svg viewBox="0 0 124 33" className="h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M46.21 31.84L51.35 0H74.32C81.33 0 85.91 1.48 88.08 4.45C89.73 6.64 90.15 9.77 89.34 13.82C87.89 20.9 83.27 25.12 75.46 25.12H61.64L58.62 31.84H46.21Z" fill="#003087"/>
+                <path d="M12.98 31.84L18.12 0H41.09C48.1 0 52.68 1.48 54.85 4.45C56.5 6.64 56.92 9.77 56.11 13.82C54.66 20.9 50.04 25.12 42.23 25.12H28.41L25.39 31.84H12.98Z" fill="#009CDE"/>
+              </svg>
+              <span>{product.pricingType === "Freemium" ? `Get Pro — From ${priceStr}` : `Get Pro ${priceStr}`}</span>
+            </button>
+          )}
+
           {product.downloadUrl && (
             <a
               href={product.downloadUrl}
@@ -86,23 +99,10 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
                   });
                 }
               }}
-              className="flex-1 flex items-center justify-center text-center px-2 py-2.5 sm:py-3 bg-white hover:bg-gray-50 text-[#3CB371] border-[1.5px] border-[#3CB371] text-[13px] sm:text-sm font-extrabold rounded-full transition-all shadow-sm cursor-pointer whitespace-nowrap"
+              className="flex-1 flex items-center justify-center text-center px-3 py-2.5 sm:py-3 bg-white hover:bg-gray-50 text-[#232946] border-[1.5px] border-gray-300 text-[13px] sm:text-sm font-bold rounded-full transition-all shadow-sm cursor-pointer whitespace-nowrap"
             >
               {product.pricingType === "Freemium" ? "Install Free Extension" : "Download Now"}
             </a>
-          )}
-          
-          {product.purchaseUrl && (
-            <button
-              onClick={handlePurchaseClick}
-              className="flex-1 flex items-center justify-center gap-1.5 text-center px-2 py-2.5 sm:py-3 text-[13px] sm:text-sm font-bold rounded-full transition-all cursor-pointer bg-[#FFC439] hover:bg-[#F4BB33] text-gray-900 shadow-sm whitespace-nowrap"
-            >
-              <svg viewBox="0 0 124 33" className="h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M46.21 31.84L51.35 0H74.32C81.33 0 85.91 1.48 88.08 4.45C89.73 6.64 90.15 9.77 89.34 13.82C87.89 20.9 83.27 25.12 75.46 25.12H61.64L58.62 31.84H46.21Z" fill="#003087"/>
-                <path d="M12.98 31.84L18.12 0H41.09C48.1 0 52.68 1.48 54.85 4.45C56.5 6.64 56.92 9.77 56.11 13.82C54.66 20.9 50.04 25.12 42.23 25.12H28.41L25.39 31.84H12.98Z" fill="#009CDE"/>
-              </svg>
-              <span>{product.pricingType === "Freemium" ? `Get Pro ${priceStr}` : `Get Pro ${priceStr}`}</span>
-            </button>
           )}
 
           {product.demoUrl && (
@@ -128,6 +128,12 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
         {product.purchaseUrl && (
           <div className="flex flex-col items-center justify-center mt-1">
             <div className="flex justify-center items-center gap-1.5 mb-2">
+              <div className="bg-white border border-gray-200 px-2 py-0.5 rounded-sm h-[20px] flex items-center justify-center shadow-sm">
+                <svg viewBox="0 0 124 33" className="h-3" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PayPal">
+                  <path d="M46.21 31.84L51.35 0H74.32C81.33 0 85.91 1.48 88.08 4.45C89.73 6.64 90.15 9.77 89.34 13.82C87.89 20.9 83.27 25.12 75.46 25.12H61.64L58.62 31.84H46.21Z" fill="#003087"/>
+                  <path d="M12.98 31.84L18.12 0H41.09C48.1 0 52.68 1.48 54.85 4.45C56.5 6.64 56.92 9.77 56.11 13.82C54.66 20.9 50.04 25.12 42.23 25.12H28.41L25.39 31.84H12.98Z" fill="#009CDE"/>
+                </svg>
+              </div>
               <div className="bg-[#1434CB] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-sm w-12 text-center shadow-sm">VISA</div>
               <div className="bg-[#222222] text-white text-[8px] font-bold px-1 py-0.5 rounded-sm w-12 text-center flex items-center justify-center relative overflow-hidden h-[20px] shadow-sm">
                 <span className="relative z-10 leading-none mt-0.5">mastercard</span>
@@ -184,6 +190,10 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
                     <p className="text-gray-500 text-sm sm:text-base mt-1">
                       Choose the best license for {product.title}.
                     </p>
+                    <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                      <span>⚡</span>
+                      <span>Instant License Key Delivery: Paste key in popup → PRO unlocked instantly</span>
+                    </div>
                   </div>
 
                   <div className="space-y-4">
