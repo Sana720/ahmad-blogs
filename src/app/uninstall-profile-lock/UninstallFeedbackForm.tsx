@@ -268,7 +268,7 @@ export default function UninstallFeedbackForm() {
                         value={reason}
                         checked={isSelected}
                         onChange={() => setSelectedReason(reason)}
-                        className="h-4 w-4 shrink-0 border-slate-300 text-emerald-700 focus:ring-emerald-700"
+                        className="h-4 w-4 shrink-0 border-slate-300 text-emerald-700 accent-emerald-700 focus:ring-emerald-700"
                       />
                       <span className="font-medium leading-snug">{reason}</span>
                     </label>
