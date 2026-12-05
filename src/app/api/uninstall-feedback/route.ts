@@ -18,6 +18,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (cleanReason === 'Other' && !cleanDetails) {
+      return NextResponse.json(
+        { error: 'Please share a quick note when selecting "Other".' },
+        { status: 400 }
+      );
+    }
+
     if (cleanEmail && !cleanEmail.includes('@')) {
       return NextResponse.json(
         { error: 'Please enter a valid email address or leave it blank.' },
@@ -37,6 +44,15 @@ export async function POST(req: NextRequest) {
           source: 'uninstall_profile_lock_page',
         });
         docId = docRef.id;
+
+        // Also save to 'contacts' so it appears in /admin/contacts
+        await admin.firestore().collection('contacts').add({
+          name: 'Profile Lock Uninstall Feedback',
+          email: cleanEmail || 'noreply@ahmadblogs.com',
+          message: `Product: Google Chrome Profile Lock\nReason: ${cleanReason || 'Not specified'}\nDetails: ${cleanDetails || '(none)'}`,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+          source: 'uninstall_profile_lock_page',
+        });
       }
     } catch (dbError) {
       console.error('Failed to save uninstall feedback to Firestore:', dbError);
