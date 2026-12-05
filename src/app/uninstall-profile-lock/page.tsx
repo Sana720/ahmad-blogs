@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function UninstallProfileLockPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#F4FBF8] px-5 py-8 sm:px-8 lg:px-14 lg:py-12 flex flex-col justify-center">
+    <main className="relative min-h-screen overflow-hidden bg-[#F4FBF8] px-4 py-6 sm:px-8 lg:px-12 lg:py-10 flex flex-col justify-center">
       {/* Decorative Background */}
       <div
         aria-hidden="true"
@@ -32,18 +32,18 @@ export default function UninstallProfileLockPage() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <div className="mb-8">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-3.5 text-slate-900 transition hover:opacity-80"
+            className="inline-flex items-center gap-2.5 text-slate-900 transition hover:opacity-80"
           >
             <img
               src="/apple-touch-icon.png"
               alt="Ahmad Blogs"
-              className="h-14 w-14 rounded-2xl shadow-sm"
+              className="h-10 w-10 rounded-xl shadow-xs"
             />
-            <span className="text-2xl font-extrabold tracking-tight">Ahmad Blogs</span>
+            <span className="text-xl font-extrabold tracking-tight">Ahmad Blogs</span>
           </Link>
         </div>
 
