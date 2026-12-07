@@ -47,6 +47,11 @@ export default function UninstallFeedbackForm() {
       return;
     }
 
+    if (!email.trim() || !email.includes('@')) {
+      setError('Please enter a valid email address so we can reply.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch('/api/uninstall-feedback', {
@@ -302,9 +307,10 @@ export default function UninstallFeedbackForm() {
                 <input
                   id="feedback-email"
                   type="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email (optional, if you'd like a reply)"
+                  placeholder="Your email (required, so we can reply or help)"
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
                 />
               </div>

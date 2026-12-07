@@ -25,9 +25,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (cleanEmail && !cleanEmail.includes('@')) {
+    if (!cleanEmail || !cleanEmail.includes('@')) {
       return NextResponse.json(
-        { error: 'Please enter a valid email address or leave it blank.' },
+        { error: 'Please enter a valid email address so we can reply.' },
         { status: 400 }
       );
     }
