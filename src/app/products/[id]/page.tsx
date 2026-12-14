@@ -198,12 +198,39 @@ export default async function ProductDetailPage({ params }: Props) {
     }))
   } : null;
 
+  const softwareApplicationSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": product.title,
+    "description": product.description || product.tagline,
+    "url": `https://www.ahmadblogs.com/products/${id}`,
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Windows, macOS",
+    "offers": {
+      "@type": "Offer",
+      "price": priceStr.replace(/[^0-9.]/g, '') || String(product.price || 0),
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    ...(product.rating && product.reviewsCount ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": String(product.rating),
+        "reviewCount": String(product.reviewsCount)
+      }
+    } : {})
+  };
+
   return (
     <div className="bg-white min-h-screen flex flex-col">
       {/* Schema Markup injection */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }}
       />
       <script
         type="application/ld+json"

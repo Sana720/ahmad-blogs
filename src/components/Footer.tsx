@@ -41,7 +41,7 @@ export default function Footer({ noMargin = false, bgColor = "bg-[#181f2a]" }: F
             <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><rect width="22" height="22" x="1" y="1" rx="6" fill="none" stroke="currentColor" strokeWidth="2" /><rect x="7" y="10" width="2" height="7" fill="currentColor" /><rect x="11" y="13" width="2" height="4" fill="currentColor" /><circle cx="8" cy="8" r="1" fill="currentColor" /></svg>
           </a>
         </div>
-        <div className="text-center text-base text-gray-400">Copyright © 2022 || Ahmad Blogs</div>
+        <div className="text-center text-base text-gray-400">Copyright © {new Date().getFullYear()} || Ahmad Blogs</div>
       </div>
     </footer>
   );

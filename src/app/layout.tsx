@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Ahmed Blogs",
+  "name": "Ahmad Blogs",
   "url": "https://www.ahmadblogs.com",
   "potentialAction": {
     "@type": "SearchAction",

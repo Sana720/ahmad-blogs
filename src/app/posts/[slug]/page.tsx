@@ -261,7 +261,7 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
                 src={post.image || "/placeholder.png"}
                 alt={post.title}
                 fill
-                className="object-cover rounded-xl"
+                className="object-contain rounded-xl"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px"
                 title={post.title}
                 priority

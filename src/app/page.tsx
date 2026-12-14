@@ -69,7 +69,7 @@ export default async function Home({ searchParams }: HomeProps) {
                         src={featured.image || "/placeholder.png"}
                         alt={featured.title}
                         fill
-                        className="object-cover rounded-md w-full h-full max-w-full"
+                        className="object-contain rounded-md w-full h-full max-w-full"
                         sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 900px"
                         priority={true}
                         quality={70}
@@ -137,7 +137,7 @@ export default async function Home({ searchParams }: HomeProps) {
                           src={post.image || "/placeholder.png"}
                           alt={post.title}
                           fill
-                          className="object-cover rounded-md w-full h-full max-w-full"
+                          className="object-contain rounded-md w-full h-full max-w-full"
                           sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px"
                           loading="lazy"
                           quality={60}

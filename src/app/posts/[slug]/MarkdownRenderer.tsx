@@ -55,8 +55,9 @@ export default function MarkdownRenderer({ content }: { content: string }) {
             />
           );
         },
-        code: ({ node, inline, className, children, ...props }: any) => {
-          if (inline) {
+        code: ({ node, className, children, ...props }: any) => {
+          const isInline = !className?.includes('language-') && !String(children).includes('\n');
+          if (isInline) {
             return (
               <code className="bg-gray-100 text-[#232946] px-1.5 py-0.5 rounded text-sm font-mono font-semibold border border-gray-200 break-all [overflow-wrap:anywhere]" {...props}>
                 {children}
