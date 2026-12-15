@@ -9,6 +9,18 @@ export default function PostCrud() {
   const [posts, setPosts] = useState<any[]>([]);
   const [editing, setEditing] = useState<any | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const pageSize = 15;
+
+  function getPostTime(p: any): number {
+    const val = p?.createdAt || p?.date;
+    if (!val) return 0;
+    if (typeof val === 'string') return new Date(val).getTime() || 0;
+    if (typeof val?.toMillis === 'function') return val.toMillis();
+    if (typeof val?.seconds === 'number') return val.seconds * 1000;
+    return 0;
+  }
 
   async function fetchPosts() {
     const [snap, snapHindi] = await Promise.all([
@@ -17,7 +29,8 @@ export default function PostCrud() {
     ]);
     const posts = snap.docs.map(d => ({ id: d.id, ...d.data(), lang: 'en' }));
     const postsHindi = snapHindi.docs.map(d => ({ id: d.id, ...d.data(), lang: 'hi' }));
-    setPosts([...posts, ...postsHindi]);
+    const combined = [...posts, ...postsHindi].sort((a, b) => getPostTime(b) - getPostTime(a));
+    setPosts(combined);
   }
 
   useEffect(() => { fetchPosts(); }, []);
@@ -74,11 +87,32 @@ export default function PostCrud() {
     fetchPosts();
   }
 
+  const filteredPosts = posts.filter((p) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (p.title || "").toLowerCase().includes(q) ||
+      (p.slug || "").toLowerCase().includes(q)
+    );
+  });
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedPosts = filteredPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-[#232946]">Posts</h2>
-        <button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-[#3CB371] text-white px-4 py-2 rounded">Add Post</button>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+        <h2 className="text-2xl font-bold text-[#232946]">Posts ({filteredPosts.length})</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            placeholder="Search posts..."
+            className="border border-gray-300 rounded px-3 py-2 text-sm text-[#232946] bg-white"
+          />
+          <button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-[#3CB371] text-white px-4 py-2 rounded">Add Post</button>
+        </div>
       </div>
       {showForm && (
         <PostForm
@@ -97,7 +131,7 @@ export default function PostCrud() {
             </tr>
           </thead>
           <tbody>
-            {posts.map(post => (
+            {paginatedPosts.map(post => (
               <tr key={post.id} className="text-[#232946]">
                 <td className="p-2 border">{post.title}</td>
                 <td className="p-2 border">{post.image && <Image src={post.image} alt={post.title || ''} width={48} height={48} className="rounded" />}</td>
@@ -117,6 +151,27 @@ export default function PostCrud() {
           </tbody>
         </table>
       </div>
+      {totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between text-sm text-[#232946]">
+          <span>Page {currentPage} of {totalPages}</span>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-3 py-1.5 border rounded disabled:opacity-40 cursor-pointer"
+            >
+              Previous
+            </button>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="px-3 py-1.5 border rounded disabled:opacity-40 cursor-pointer"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
