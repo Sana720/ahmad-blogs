@@ -6,7 +6,7 @@ slug: "how-to-track-offline-qr-scans-in-ga4"
 
 # How to Track Offline QR Scans in GA4 (Complete 2027 Guide)
 
-Printed flyers, product packaging, restaurant menus, event banners—QR codes are everywhere. Yet most businesses still have no idea **how many people actually scanned them**, which poster performed best, or whether those scans turned into real signups or sales.
+Printed flyers, product packaging, [restaurant menus](https://www.ahmadblogs.com/qr-code/restaurant-menu), event banners—QR codes are everywhere. Yet most businesses still have no idea **how many people actually scanned them**, which poster performed best, or whether those scans turned into real signups or sales.
 
 Without proper tracking, offline QR traffic just shows up in **Google Analytics 4 (GA4)** as **"Direct"** traffic, completely mixed in with people typing your URL or clicking bookmarks.
 
@@ -126,6 +126,6 @@ No. Both iPhone and Android camera apps open the full URL in the default browser
 
 ## Ready to Launch Trackable QR Campaigns?
 
-Stop guessing whether your flyers, packaging, or posters are working. Pair clean UTM tagging with **[our digital tools & products](https://www.ahmadblogs.com/products)** to track every scan and conversion in GA4.
+Stop guessing whether your flyers, packaging, or posters are working. Pair clean UTM tagging with **[our digital tools & products](https://www.ahmadblogs.com/products)** on **[Ahmad Blogs](https://www.ahmadblogs.com/)** to track every scan and conversion in GA4.
 
 Need help setting up custom analytics or dynamic QR tracking for your business? **[Contact us](https://www.ahmadblogs.com/contact)** anytime.

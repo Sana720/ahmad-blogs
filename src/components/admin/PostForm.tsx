@@ -11,7 +11,7 @@ function slugify(str: string) {
     .toString()
     .normalize('NFKD')
     .replace(/[\u0300-\u036F]/g, '') // Remove accents
-    .replace(/[^\p{L}\p{N}\s]+/gu, '') // Remove non-word, non-space chars
+    .replace(/[^\p{L}\p{N}\s-]+/gu, '') // Remove non-word, non-space, non-dash chars
     .trim()
     .replace(/\s+/g, '-') // Replace spaces (including Hindi/Unicode) with dash
     .replace(/-+/g, '-') // Remove multiple dashes

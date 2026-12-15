@@ -121,4 +121,4 @@ Guest Mode is fine when someone asks to check a quick link—**as long as you're
 
 If you want real privacy every time you step away, install **[Google Chrome Profile Lock](https://www.ahmadblogs.com/products/google-chrome-profile-lock)** for free, or upgrade to PRO (starting at **$1.99/month** or **$9.99 lifetime**) for Panic Mode, `Win+L` auto-lock, Website Lock, and Intruder Logs.
 
-Have questions or need help setting it up? **[Contact our support team](https://www.ahmadblogs.com/contact)** anytime.
+Have questions or need help setting it up? **[Contact our support team](https://www.ahmadblogs.com/contact)** or explore more browser privacy guides on **[Ahmad Blogs](https://www.ahmadblogs.com/)** anytime.
