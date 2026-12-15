@@ -21,6 +21,7 @@ function slugify(str: string) {
 
 export default function PostForm({ onSubmit, initialData }: { onSubmit: (data: any) => void, initialData?: any }) {
   const [title, setTitle] = useState(initialData?.title || "");
+  const [slugInput, setSlugInput] = useState(initialData?.slug || "");
   const [description, setDescription] = useState(initialData?.description || initialData?.excerpt || "");
   const [content, setContent] = useState(initialData?.content || "");
   const MDEditor = dynamic(() => import('@uiw/react-md-editor'), { ssr: false });
@@ -62,7 +63,7 @@ export default function PostForm({ onSubmit, initialData }: { onSubmit: (data: a
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!imageUrl) return alert("Please upload an image.");
-    const slug = initialData?.slug && initialData.slug.trim() ? initialData.slug : slugify(title);
+    const slug = slugInput.trim() ? slugify(slugInput) : slugify(title);
     onSubmit({
       ...initialData,
       title,
@@ -84,6 +85,15 @@ export default function PostForm({ onSubmit, initialData }: { onSubmit: (data: a
       <div>
         <label className="block font-medium mb-1 text-[#232946]">Title</label>
         <input value={title} onChange={e => setTitle(e.target.value)} className="w-full border rounded px-3 py-2 text-[#232946]" required />
+      </div>
+      <div>
+        <label className="block font-medium mb-1 text-[#232946]">Slug (URL)</label>
+        <input
+          value={slugInput}
+          onChange={e => setSlugInput(e.target.value)}
+          placeholder="Auto-generated from title if left blank"
+          className="w-full border rounded px-3 py-2 text-[#232946] font-mono text-sm"
+        />
       </div>
       <div>
         <div className="flex justify-between items-center mb-1">
