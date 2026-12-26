@@ -22,6 +22,7 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
   let licenseKey = "";
   let customerEmail = "";
   let planName = "Pro";
+  let redirectUrl: string | null = null;
 
   if (resolvedOrderId) {
     const db = admin.firestore();
@@ -69,7 +70,7 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
             licenseKey = fulfilled.licenseKey;
             planName = fulfilled.planName;
           } else {
-            redirect(`/payment/failed?order_id=${encodeURIComponent(resolvedOrderId)}&status=${encodeURIComponent(cfOrder.order_status || "CANCELLED")}`);
+            redirectUrl = `/payment/failed?order_id=${encodeURIComponent(resolvedOrderId)}&status=${encodeURIComponent(cfOrder.order_status || "CANCELLED")}`;
           }
         }
 
@@ -81,6 +82,10 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
     } catch (e) {
       console.error("Error fetching success order data", e);
     }
+  }
+
+  if (redirectUrl) {
+    redirect(redirectUrl);
   }
 
   return (
