@@ -30,6 +30,7 @@ export default function CheckoutForm({ planId, planName, planPrice, inrPrice, cu
 
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [couponInput, setCouponInput] = useState(initialCoupon);
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
   const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
@@ -98,6 +99,13 @@ export default function CheckoutForm({ planId, planName, planPrice, inrPrice, cu
     if (!email || !email.includes("@")) {
       alert("Please enter a valid email address.");
       return;
+    }
+    if (isIndia) {
+      const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+      if (cleanPhone.length !== 10) {
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        return;
+      }
     }
     trackEvent("begin_checkout", {
       plan_id: planId,
@@ -176,6 +184,7 @@ export default function CheckoutForm({ planId, planName, planPrice, inrPrice, cu
               planId={planId}
               customerEmail={email}
               customerName={name}
+              customerPhone={phone}
               discountCode={appliedCoupon ? appliedCoupon.code : undefined}
               amountInr={
                 typeof inrPrice === "number" && inrPrice > 0
@@ -244,6 +253,26 @@ export default function CheckoutForm({ planId, planName, planPrice, inrPrice, cu
             </div>
           </div>
         </div>
+
+        {isIndia && (
+          <div>
+            <div className="flex justify-between items-center mb-1">
+              <label htmlFor="phone" className="text-xs font-bold text-gray-700">
+                Mobile Number <span className="text-red-500">*</span>
+              </label>
+              <span className="text-[10px] text-gray-400 font-medium">For UPI / Cashfree</span>
+            </div>
+            <input
+              type="tel"
+              id="phone"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full px-3.5 py-2 sm:py-2.5 text-sm text-gray-900 bg-gray-50/50 hover:bg-white focus:bg-white rounded-xl border border-gray-200 focus:border-[#3CB371] focus:ring-3 focus:ring-[#3CB371]/15 outline-none transition-all placeholder:text-gray-400 shadow-2xs"
+              placeholder="9876543210"
+            />
+          </div>
+        )}
 
         <div>
           <div className="flex justify-between items-center mb-1">

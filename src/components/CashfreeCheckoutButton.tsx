@@ -18,6 +18,7 @@ interface CashfreeCheckoutButtonProps {
   planId: string;
   customerEmail: string;
   customerName?: string;
+  customerPhone?: string;
   discountCode?: string;
   amountInr: number;
 }
@@ -26,6 +27,7 @@ export default function CashfreeCheckoutButton({
   planId,
   customerEmail,
   customerName,
+  customerPhone,
   discountCode,
   amountInr,
 }: CashfreeCheckoutButtonProps) {
@@ -45,6 +47,7 @@ export default function CashfreeCheckoutButton({
           planId,
           customerEmail,
           customerName,
+          customerPhone,
           discountCode,
         }),
       });
