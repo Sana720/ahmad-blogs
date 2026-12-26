@@ -142,21 +142,29 @@ export default function CheckoutForm({ planId, planName, planPrice, inrPrice, cu
             <div className="flex justify-between items-center text-xs">
               <span className="text-gray-500">Plan Price:</span>
               <span className={appliedCoupon ? "line-through text-gray-400" : "font-bold text-gray-800"}>
-                {currency === "USD" ? "$" : ""}{planPrice.toFixed(2)}
+                {isIndia && inrPrice
+                  ? `₹${inrPrice}`
+                  : `${currency === "USD" ? "$" : ""}${planPrice.toFixed(2)}`}
               </span>
             </div>
 
             {appliedCoupon && (
               <div className="flex justify-between items-center text-xs text-[#3CB371] font-semibold">
                 <span>Coupon ({appliedCoupon.code} -{appliedCoupon.discountPercentage}%):</span>
-                <span>-{currency === "USD" ? "$" : ""}{appliedCoupon.discountAmount.toFixed(2)}</span>
+                <span>
+                  {isIndia && inrPrice
+                    ? `-₹${Math.round(inrPrice * (appliedCoupon.discountPercentage / 100))}`
+                    : `-${currency === "USD" ? "$" : ""}${appliedCoupon.discountAmount.toFixed(2)}`}
+                </span>
               </div>
             )}
 
             <div className="flex justify-between items-center text-sm font-extrabold pt-1.5 border-t border-slate-200/80">
               <span className="text-[#232946]">Final Amount:</span>
               <span className="text-[#3CB371] text-base">
-                {currency === "USD" ? "$" : ""}{finalDue}
+                {isIndia && inrPrice
+                  ? `₹${appliedCoupon ? Math.max(1, Math.round(inrPrice * (1 - appliedCoupon.discountPercentage / 100))) : inrPrice}`
+                  : `${currency === "USD" ? "$" : ""}${finalDue}`}
               </span>
             </div>
           </div>

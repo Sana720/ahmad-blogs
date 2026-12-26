@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import admin from "@/utils/firebaseAdmin";
 import { getCashfreeOrder, getCashfreeOrderPayments } from "@/utils/cashfree";
 import { fulfillOrder } from "@/utils/orderFulfillment";
@@ -67,6 +68,8 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
             });
             licenseKey = fulfilled.licenseKey;
             planName = fulfilled.planName;
+          } else {
+            redirect(`/payment/failed?order_id=${encodeURIComponent(resolvedOrderId)}&status=${encodeURIComponent(cfOrder.order_status || "CANCELLED")}`);
           }
         }
 
