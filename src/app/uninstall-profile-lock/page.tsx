@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Script from 'next/script';
 import UninstallFeedbackForm from './UninstallFeedbackForm';
 
 export const metadata: Metadata = {
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
 export default function UninstallProfileLockPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#F4FBF8] px-4 py-6 sm:px-8 lg:px-12 lg:py-10 flex flex-col justify-center">
+      <Script
+        src="https://quge5.com/88/tag.min.js"
+        data-zone="327818"
+        strategy="afterInteractive"
+        data-cfasync="false"
+      />
       {/* Decorative Background */}
       <div
         aria-hidden="true"
