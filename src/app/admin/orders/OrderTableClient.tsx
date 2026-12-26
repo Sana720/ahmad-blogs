@@ -20,7 +20,8 @@ export default function OrderTableClient({ initialOrders }: Props) {
     const matchesSearch = 
       order.customerEmail?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       order.customerName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.paypalOrderId?.toLowerCase().includes(searchTerm.toLowerCase());
+      order.paypalOrderId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      order.cashfreeOrderId?.toLowerCase().includes(searchTerm.toLowerCase());
       
     const matchesStatus = statusFilter === "ALL" || order.paymentStatus === statusFilter;
 
@@ -138,7 +139,7 @@ export default function OrderTableClient({ initialOrders }: Props) {
                     </span>
                   </td>
                   <td className="p-4 font-bold text-gray-700 whitespace-nowrap">
-                    ${order.amount.toFixed(2)} {order.currency}
+                    {order.currency === 'INR' ? '₹' : '$'}{order.amount.toFixed(2)} {order.currency}
                   </td>
                   <td className="p-4">
                     <span className={`px-2.5 py-1 rounded-md font-bold text-xs uppercase tracking-wider ${
@@ -151,7 +152,7 @@ export default function OrderTableClient({ initialOrders }: Props) {
                     </span>
                   </td>
                   <td className="p-4 font-mono text-xs text-gray-500 whitespace-nowrap">
-                    {order.paypalOrderId || 'N/A'}
+                    {order.cashfreeOrderId || order.paypalOrderId || 'N/A'}
                   </td>
                   <td className="p-4 text-right whitespace-nowrap">
                     {order.paymentStatus === 'PENDING' && order.paypalOrderId ? (
