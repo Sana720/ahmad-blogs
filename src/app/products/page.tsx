@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   }
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
   const reqHeaders = await headers();
   const country = (
     reqHeaders.get("x-vercel-ip-country") ||
