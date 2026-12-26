@@ -105,6 +105,23 @@ export default async function ProductDetailPage({ params }: Props) {
     ? `$${product.price.slice(0, -1)}`
     : (product.price.startsWith('$') || isNaN(Number(product.price)) ? product.price : `$${product.price}`);
 
+  const reqHeaders = await headers();
+  const isIndia =
+    (
+      reqHeaders.get("x-vercel-ip-country") ||
+      reqHeaders.get("cf-ipcountry") ||
+      reqHeaders.get("x-country-code") ||
+      ""
+    )
+      .toUpperCase()
+      .trim() === "IN";
+
+  const activeInrPrices = plans
+    .filter((p) => p.active !== false && typeof p.inrPrice === "number" && p.inrPrice > 0)
+    .map((p) => p.inrPrice as number);
+  const lowestInrPrice = activeInrPrices.length > 0 ? Math.min(...activeInrPrices) : null;
+  const displayPriceStr = isIndia && lowestInrPrice ? `₹${lowestInrPrice}` : priceStr;
+
   const priceVal = parseFloat(product.price.replace(/[^0-9.]/g, "")) || 0;
 
   // JSON-LD schemas for rich snippet/SEO optimization
@@ -334,10 +351,10 @@ export default async function ProductDetailPage({ params }: Props) {
                   <>
                     Free <span className="text-base font-medium text-gray-400">Basic</span>
                     <span className="mx-2 text-gray-300">•</span>
-                    <span className="text-lg font-bold text-gray-400 mr-1">From</span>{priceStr}
+                    <span className="text-lg font-bold text-gray-400 mr-1">From</span>{displayPriceStr}
                   </>
                 ) : (
-                  priceStr
+                  displayPriceStr
                 )}
               </span>
               <span className="text-xs text-gray-400 block mt-2 font-medium">
@@ -349,12 +366,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
             {/* CTAs */}
             <div className="mb-6">
-              <PurchaseCTA product={product} priceStr={priceStr} plans={plans} isIndia={
-                ((await headers()).get("x-vercel-ip-country") ||
-                  (await headers()).get("cf-ipcountry") ||
-                  (await headers()).get("x-country-code") ||
-                  "").toUpperCase().trim() === "IN"
-              } />
+              <PurchaseCTA product={product} priceStr={displayPriceStr} plans={plans} isIndia={isIndia} />
             </div>
 
             <div className="mb-6 bg-green-50/80 border border-green-200/60 rounded-xl p-3.5 flex items-start sm:items-center gap-3">

@@ -1,4 +1,5 @@
 import React from "react";
+import { headers } from "next/headers";
 import ProductsClient from "./ProductsClient";
 import type { Metadata } from "next";
 
@@ -25,5 +26,16 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  return <ProductsClient />;
+  const reqHeaders = await headers();
+  const country = (
+    reqHeaders.get("x-vercel-ip-country") ||
+    reqHeaders.get("cf-ipcountry") ||
+    reqHeaders.get("x-country-code") ||
+    ""
+  )
+    .toUpperCase()
+    .trim();
+  const isIndia = country === "IN";
+
+  return <ProductsClient isIndia={isIndia} />;
 }

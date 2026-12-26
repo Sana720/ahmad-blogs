@@ -8,7 +8,7 @@ import { Product } from "../../utils/productsData";
 import { getFirestoreProducts } from "../../utils/productsFirestore";
 import { trackEvent } from "../../utils/analytics";
 
-export default function ProductsClient() {
+export default function ProductsClient({ isIndia = false }: { isIndia?: boolean }) {
   const [productsList, setProductsList] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -131,7 +131,9 @@ export default function ProductsClient() {
                   <div>
                     <span className="text-xs text-gray-400 block font-medium">Price</span>
                     <span className="text-xl font-black text-[#232946]">
-                      {product.price.endsWith('$') ? `$${product.price.slice(0, -1)}` : (product.price.startsWith('$') || isNaN(Number(product.price)) ? product.price : `$${product.price}`)}
+                      {isIndia && !isNaN(Number(product.price.replace(/[^0-9.]/g, ""))) && Number(product.price.replace(/[^0-9.]/g, "")) > 0
+                        ? `₹${Math.round(Number(product.price.replace(/[^0-9.]/g, "")) * 85)}`
+                        : product.price.endsWith('$') ? `$${product.price.slice(0, -1)}` : (product.price.startsWith('$') || isNaN(Number(product.price)) ? product.price : `$${product.price}`)}
                     </span>
                   </div>
 
