@@ -8,7 +8,13 @@ import { Product } from "../../utils/productsData";
 import { getFirestoreProducts } from "../../utils/productsFirestore";
 import { trackEvent } from "../../utils/analytics";
 
-export default function ProductsClient({ isIndia = false }: { isIndia?: boolean }) {
+export default function ProductsClient({
+  isIndia = false,
+  lowestInrByProduct = {},
+}: {
+  isIndia?: boolean;
+  lowestInrByProduct?: Record<string, number>;
+}) {
   const [productsList, setProductsList] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -131,8 +137,8 @@ export default function ProductsClient({ isIndia = false }: { isIndia?: boolean 
                   <div>
                     <span className="text-xs text-gray-400 block font-medium">Price</span>
                     <span className="text-xl font-black text-[#232946]">
-                      {isIndia && !isNaN(Number(product.price.replace(/[^0-9.]/g, ""))) && Number(product.price.replace(/[^0-9.]/g, "")) > 0
-                        ? `₹${Math.round(Number(product.price.replace(/[^0-9.]/g, "")) * 85)}`
+                      {isIndia && lowestInrByProduct[product.id]
+                        ? `₹${lowestInrByProduct[product.id]}`
                         : product.price.endsWith('$') ? `$${product.price.slice(0, -1)}` : (product.price.startsWith('$') || isNaN(Number(product.price)) ? product.price : `$${product.price}`)}
                     </span>
                   </div>

@@ -240,13 +240,15 @@ export default function PurchaseCTA({ product, priceStr, plans, isIndia = false 
                           
                           <div className="flex items-center gap-4 shrink-0 z-10 justify-between sm:justify-end">
                             <div className="text-left sm:text-right">
-                              {plan.regularPrice && plan.regularPrice > plan.price && (
+                              {!(isIndia && plan.inrPrice) && plan.regularPrice && plan.regularPrice > plan.price && (
                                 <div className="text-xs sm:text-sm text-gray-400 font-medium flex items-center gap-1 sm:justify-end leading-none">
                                   <span className="line-through">{plan.currency === "USD" ? "$" : ""}{plan.regularPrice}</span>
                                 </div>
                               )}
                               <div className="text-xl sm:text-2xl font-black text-[#232946] leading-none mt-1">
-                                {plan.currency === "USD" ? "$" : ""}{plan.price}
+                                {isIndia && plan.inrPrice
+                                  ? `₹${plan.inrPrice}`
+                                  : `${plan.currency === "USD" ? "$" : ""}${plan.price}`}
                               </div>
                             </div>
                             <button
