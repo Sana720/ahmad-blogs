@@ -12,9 +12,10 @@ interface PurchaseCTAProps {
   product: Product;
   priceStr: string;
   plans: Plan[];
+  isIndia?: boolean;
 }
 
-export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAProps) {
+export default function PurchaseCTA({ product, priceStr, plans, isIndia = false }: PurchaseCTAProps) {
   const router = useRouter();
   const [showModal, setShowModal] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
@@ -144,9 +145,15 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
               <div className="bg-[#232946] text-white text-[8px] font-bold px-1 py-0.5 rounded-sm w-12 text-center leading-none h-[20px] flex items-center justify-center border-b-[2px] border-[#F9A021] shadow-sm">DISCOVER</div>
             </div>
             <p className="text-gray-400 text-[13px] font-medium text-center">Skip the forms and pay faster with PayPal!</p>
-            <div className="mt-3 p-3 bg-orange-50 border border-orange-200 rounded-lg text-[12px] text-orange-800 text-center w-full max-w-sm mx-auto">
-              <span className="font-bold">🇮🇳 Indian Users:</span> PayPal does not support domestic payments. Please <a href="https://wa.me/917209362004" target="_blank" title="Contact via WhatsApp" onClick={() => trackEvent("contact_click", { channel: "whatsapp_upi", product_id: product.id, product_title: product.title })} className="font-bold underline text-orange-900">WhatsApp me</a> to buy via UPI.
-            </div>
+            {isIndia ? (
+              <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-[12px] text-emerald-900 text-center w-full max-w-sm mx-auto">
+                <span className="font-bold">🇮🇳 Indian Users:</span> Pay directly via UPI, Cards &amp; NetBanking with Cashfree.
+              </div>
+            ) : (
+              <div className="mt-3 p-3 bg-orange-50 border border-orange-200 rounded-lg text-[12px] text-orange-800 text-center w-full max-w-sm mx-auto">
+                <span className="font-bold">🇮🇳 Indian Users:</span> PayPal does not support domestic payments. Please <a href="https://wa.me/917209362004" target="_blank" title="Contact via WhatsApp" onClick={() => trackEvent("contact_click", { channel: "whatsapp_upi", product_id: product.id, product_title: product.title })} className="font-bold underline text-orange-900">WhatsApp me</a> to buy via UPI.
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -303,7 +310,9 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
                     <div className="text-right">
                       <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Price</div>
                       <div className="text-lg sm:text-xl font-black text-[#3CB371] leading-none mt-0.5">
-                        {selectedPlan.currency === "USD" ? "$" : ""}{selectedPlan.price}
+                        {isIndia && selectedPlan.inrPrice
+                          ? `₹${selectedPlan.inrPrice}`
+                          : `${selectedPlan.currency === "USD" ? "$" : ""}${selectedPlan.price}`}
                       </div>
                     </div>
                   </div>
@@ -312,7 +321,9 @@ export default function PurchaseCTA({ product, priceStr, plans }: PurchaseCTAPro
                     planId={selectedPlan.id || selectedPlan.slug} 
                     planName={selectedPlan.name} 
                     planPrice={selectedPlan.price}
+                    inrPrice={selectedPlan.inrPrice}
                     currency={selectedPlan.currency}
+                    isIndia={isIndia}
                   />
                 </div>
               )}

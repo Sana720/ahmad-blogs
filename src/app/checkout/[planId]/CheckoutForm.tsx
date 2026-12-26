@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import PayPalCheckoutButton from "@/components/PayPalCheckoutButton";
+import CashfreeCheckoutButton from "@/components/CashfreeCheckoutButton";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import { trackEvent } from "@/utils/analytics";
 
@@ -10,7 +11,9 @@ interface CheckoutFormProps {
   planId: string;
   planName: string;
   planPrice: number;
+  inrPrice?: number;
   currency: string;
+  isIndia?: boolean;
 }
 
 interface AppliedCoupon {
@@ -21,7 +24,7 @@ interface AppliedCoupon {
   finalPrice: number;
 }
 
-export default function CheckoutForm({ planId, planName, planPrice, currency }: CheckoutFormProps) {
+export default function CheckoutForm({ planId, planName, planPrice, inrPrice, currency, isIndia = false }: CheckoutFormProps) {
   const searchParams = useSearchParams();
   const initialCoupon = searchParams?.get('coupon') || "";
 
@@ -159,26 +162,31 @@ export default function CheckoutForm({ planId, planName, planPrice, currency }: 
           </div>
         </div>
         
-        <div className="pt-1">
-          <PayPalCheckoutButton 
-            planId={planId} 
-            customerEmail={email} 
-            customerName={name}
-            discountCode={appliedCoupon ? appliedCoupon.code : undefined}
-          />
-        </div>
-
-        <div className="p-2.5 bg-orange-50/70 border border-orange-200/70 rounded-xl text-xs text-orange-900 text-center leading-relaxed">
-          <span className="font-bold">🇮🇳 Indian Users:</span> PayPal does not support domestic INR.
-          <br/>
-          <a 
-            href="https://wa.me/917209362004" 
-            target="_blank" 
-            onClick={() => trackEvent("contact_click", { channel: "whatsapp_upi_checkout", plan_id: planId })} 
-            className="font-bold underline text-orange-950 hover:text-orange-800 inline-flex items-center gap-1 mt-0.5"
-          >
-            WhatsApp (+91 7209362004) to pay via UPI
-          </a>
+        <div className="pt-1 space-y-3">
+          {isIndia ? (
+            <CashfreeCheckoutButton
+              planId={planId}
+              customerEmail={email}
+              customerName={name}
+              discountCode={appliedCoupon ? appliedCoupon.code : undefined}
+              amountInr={
+                typeof inrPrice === "number" && inrPrice > 0
+                  ? appliedCoupon
+                    ? Math.max(1, Math.round(inrPrice * (1 - appliedCoupon.discountPercentage / 100)))
+                    : inrPrice
+                  : currency.toUpperCase() === "INR"
+                    ? Number(finalDue)
+                    : Math.round(Number(finalDue) * 85)
+              }
+            />
+          ) : (
+            <PayPalCheckoutButton 
+              planId={planId} 
+              customerEmail={email} 
+              customerName={name}
+              discountCode={appliedCoupon ? appliedCoupon.code : undefined}
+            />
+          )}
         </div>
       </div>
     );

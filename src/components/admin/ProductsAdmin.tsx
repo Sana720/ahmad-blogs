@@ -737,6 +737,21 @@ export default function ProductsAdmin() {
                         />
                       </div>
                       <div>
+                        <label className="block text-xs font-semibold text-gray-500 mb-1">INR Price (₹)</label>
+                        <input
+                          type="number"
+                          step="1"
+                          value={plan.inrPrice === undefined ? "" : plan.inrPrice}
+                          onChange={(e) => {
+                            const newPlans = [...plans];
+                            newPlans[idx].inrPrice = e.target.value ? parseFloat(e.target.value) : undefined;
+                            setPlans(newPlans);
+                          }}
+                          placeholder="e.g. 499"
+                          className="w-full border border-gray-200 rounded-lg p-2 text-xs text-[#232946]"
+                        />
+                      </div>
+                      <div>
                         <label className="block text-xs font-semibold text-gray-500 mb-1">Currency</label>
                         <input
                           type="text"

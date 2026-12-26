@@ -6,6 +6,7 @@ export interface Plan {
   name: string;
   slug: string; // e.g., 'monthly', 'yearly', 'lifetime'
   price: number;
+  inrPrice?: number; // Fixed INR price for Indian users (Cashfree)
   regularPrice?: number; // Optional original price for strikethrough/discount
   currency: string;
   durationDays: number | null; // null for lifetime
@@ -20,8 +21,12 @@ export type PaymentStatus = 'PENDING' | 'COMPLETED' | 'FAILED' | 'REFUNDED' | 'C
 
 export interface Order {
   id?: string;
-  paypalOrderId: string;
+  gateway?: 'paypal' | 'cashfree';
+  paypalOrderId?: string;
   paypalTransactionId?: string; // Set when captured
+  cashfreeOrderId?: string;
+  cashfreePaymentId?: string;
+  cashfreeStatus?: string;
   customerEmail: string;
   customerName?: string;
   productId: string; // The product being purchased

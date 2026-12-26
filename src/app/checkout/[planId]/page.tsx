@@ -1,4 +1,5 @@
 import React from "react";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import admin from "@/utils/firebaseAdmin";
 import { Plan } from "@/types/license";
@@ -58,6 +59,17 @@ export default async function CheckoutPage({ params }: Props) {
     );
   }
 
+  const reqHeaders = await headers();
+  const country = (
+    reqHeaders.get("x-vercel-ip-country") ||
+    reqHeaders.get("cf-ipcountry") ||
+    reqHeaders.get("x-country-code") ||
+    ""
+  )
+    .toUpperCase()
+    .trim();
+  const isIndia = country === "IN";
+
   // Convert price to string for display
   const priceStr = plan.price.toFixed(2);
 
@@ -106,7 +118,9 @@ export default async function CheckoutPage({ params }: Props) {
                 planId={resolvedPlanId} 
                 planName={plan.name} 
                 planPrice={plan.price}
+                inrPrice={plan.inrPrice}
                 currency={plan.currency}
+                isIndia={isIndia}
               />
             </div>
           </div>

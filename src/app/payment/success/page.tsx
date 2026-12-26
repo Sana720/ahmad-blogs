@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import admin from "@/utils/firebaseAdmin";
+import { getCashfreeOrder, getCashfreeOrderPayments } from "@/utils/cashfree";
+import { fulfillOrder } from "@/utils/orderFulfillment";
 import { Order, License } from "@/types/license";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,22 +11,24 @@ import CopyButton from "./CopyButton";
 export const revalidate = 0;
 
 interface Props {
-  searchParams: Promise<{ orderId?: string }>;
+  searchParams: Promise<{ orderId?: string; order_id?: string; gateway?: string }>;
 }
 
 export default async function PaymentSuccessPage({ searchParams }: Props) {
-  const { orderId } = await searchParams;
+  const { orderId, order_id, gateway } = await searchParams;
+  const resolvedOrderId = orderId || order_id;
 
   let licenseKey = "";
   let customerEmail = "";
   let planName = "Pro";
 
-  if (orderId) {
+  if (resolvedOrderId) {
     const db = admin.firestore();
     try {
+      const field = gateway === "cashfree" || order_id ? "cashfreeOrderId" : "paypalOrderId";
       const ordersSnapshot = await db
         .collection("orders")
-        .where("paypalOrderId", "==", orderId)
+        .where(field, "==", resolvedOrderId)
         .limit(1)
         .get();
 
@@ -38,6 +42,31 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
           if (licenseDoc.exists) {
             const license = licenseDoc.data() as License;
             licenseKey = license.key;
+          }
+        } else if (field === "cashfreeOrderId") {
+          const cfOrder = await getCashfreeOrder(resolvedOrderId);
+          if ((cfOrder.order_status || "").toUpperCase() === "PAID") {
+            let paymentId = String(cfOrder.cf_order_id || resolvedOrderId);
+            try {
+              const payments = await getCashfreeOrderPayments(resolvedOrderId);
+              const successPayment = payments.find(
+                (p: any) => (p.payment_status || "").toUpperCase() === "SUCCESS"
+              );
+              if (successPayment?.cf_payment_id) {
+                paymentId = String(successPayment.cf_payment_id);
+              }
+            } catch {
+              // ignore
+            }
+            const fulfilled = await fulfillOrder({
+              db,
+              orderDoc,
+              gateway: "cashfree",
+              transactionId: paymentId,
+              gatewayStatus: "PAID",
+            });
+            licenseKey = fulfilled.licenseKey;
+            planName = fulfilled.planName;
           }
         }
 

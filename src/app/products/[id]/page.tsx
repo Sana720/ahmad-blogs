@@ -1,4 +1,5 @@
 import React from "react";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
@@ -348,7 +349,12 @@ export default async function ProductDetailPage({ params }: Props) {
 
             {/* CTAs */}
             <div className="mb-6">
-              <PurchaseCTA product={product} priceStr={priceStr} plans={plans} />
+              <PurchaseCTA product={product} priceStr={priceStr} plans={plans} isIndia={
+                ((await headers()).get("x-vercel-ip-country") ||
+                  (await headers()).get("cf-ipcountry") ||
+                  (await headers()).get("x-country-code") ||
+                  "").toUpperCase().trim() === "IN"
+              } />
             </div>
 
             <div className="mb-6 bg-green-50/80 border border-green-200/60 rounded-xl p-3.5 flex items-start sm:items-center gap-3">
