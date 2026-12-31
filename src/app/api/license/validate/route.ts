@@ -67,10 +67,19 @@ export async function POST(req: Request) {
       lastSeenAt: new Date().toISOString()
     }).catch(err => console.error('Failed to update lastSeenAt', err));
 
+    let planName = license.planId;
+    if (license.planId) {
+      const planDoc = await db.collection('plans').doc(license.planId).get();
+      if (planDoc.exists && planDoc.data()?.name) {
+        planName = planDoc.data()?.name;
+      }
+    }
+
     return NextResponse.json({
       valid: true,
       license: {
         planId: license.planId,
+        planName,
         expiresAt: license.expiresAt
       }
     });

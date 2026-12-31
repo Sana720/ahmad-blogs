@@ -27,6 +27,14 @@ export async function POST(req: Request) {
     const licenseDoc = licenseSnapshot.docs[0];
     const license = licenseDoc.data() as License;
 
+    let planName = license.planId;
+    if (license.planId) {
+      const planDoc = await db.collection('plans').doc(license.planId).get();
+      if (planDoc.exists && planDoc.data()?.name) {
+        planName = planDoc.data()?.name;
+      }
+    }
+
     // 2. Check customer email match if email is provided (backward compatibility for older extension versions)
     if (customerEmail && customerEmail.trim() && license.customerEmail) {
       if (license.customerEmail.trim().toLowerCase() !== customerEmail.trim().toLowerCase()) {
@@ -72,6 +80,7 @@ export async function POST(req: Request) {
         license: {
           key: license.key,
           planId: license.planId,
+          planName,
           expiresAt: license.expiresAt
         }
       });
@@ -110,6 +119,7 @@ export async function POST(req: Request) {
       license: {
         key: license.key,
         planId: license.planId,
+        planName,
         expiresAt: license.expiresAt
       }
     });
