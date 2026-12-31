@@ -123,5 +123,41 @@ export const products: Product[] = [
         answer: "Currently, TinyCRM is designed as a single-user system. Workspace sharing via cloud database is on our roadmap."
       }
     ]
+  },
+  {
+    id: "website-password-protector",
+    title: "Website Password Protector",
+    tagline: "Lock specific websites, URL paths, and keywords behind a PIN or Touch ID.",
+    description: "Protect sensitive websites like Gmail, WhatsApp Web, banking, and social media with a hardened PIN lock screen, schedules, Touch ID / Windows Hello, and Panic Mode.",
+    longDescription: "Website Password Protector is a Manifest V3 Chrome extension that locks specific websites, URL paths, and keywords behind a salted SHA-256 Master PIN or OS Biometric (Touch ID / Windows Hello) overlay. Includes first-run PIN + recovery setup, auto-lock on tab switch or system idle, daily site time quotas, whitelist exceptions, stealth/decoy 404 mode, tab title & favicon masking, and AES-GCM encrypted backups.",
+    price: "$1.99",
+    pricingType: "Freemium",
+    category: "Extension",
+    image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80",
+    features: [
+      "Salted SHA-256 Master PIN & Mandatory First-Run Recovery Setup",
+      "Touch ID / Windows Hello Biometric Unlock (PRO)",
+      "Unlimited Sites, URL Path & Keyword Matching Rules (PRO)",
+      "Auto-Lock on Tab Switch, Tab Close, and System Idle/Sleep (PRO)",
+      "Daily Site Time Quotas & Whitelist Exceptions (PRO)",
+      "Scheduled Lock Windows & Per-Site Custom PINs (PRO)",
+      "Panic Mode (Ctrl+Shift+X) with Safe Redirect URL & Audio Mute (PRO)",
+      "Stealth Blur, Decoy 404, Tab Title/Favicon Masking & Encrypted Backups (PRO)"
+    ],
+    techStack: ["JavaScript (Manifest V3)", "Web Crypto (SHA-256 & AES-GCM)", "WebAuthn", "Chrome Storage & Alarms APIs"],
+    downloadUrl: "https://chrome.google.com/webstore",
+    rating: 4.9,
+    reviewsCount: 42,
+    releaseDate: "Dec 2026",
+    faqs: [
+      {
+        question: "What is included in Website Password Protector Pro?",
+        answer: "Pro unlocks unlimited site rules, URL Path & Keyword matching, Touch ID / Windows Hello biometric unlock, Auto-Lock on Tab Switch, Daily Site Quotas, Whitelist Exceptions, Scheduled Locking, Per-Site Custom PINs, Panic Redirect, Tab Title/Favicon Masking, and AES-GCM Encrypted Backups."
+      },
+      {
+        question: "How do I activate my Pro license key?",
+        answer: "After checkout with PayPal or Cashfree (UPI/Cards), your license key is shown immediately and sent to your email. Open the extension popup or dashboard, click Activate Pro, enter your purchase email and key, and Pro unlocks instantly."
+      }
+    ]
   }
 ];

@@ -5,14 +5,17 @@ import { Plan } from '@/types/license';
 
 export async function GET(req: Request) {
   try {
+    const { searchParams } = new URL(req.url);
+    const productId = searchParams.get('productId') || 'default';
     const plansRef = collection(db, 'plans');
 
     const initialPlans: Omit<Plan, 'id'>[] = [
       {
-        productId: 'default',
+        productId,
         name: 'Monthly',
         slug: 'monthly',
         price: 1.99,
+        inrPrice: 99,
         currency: 'USD',
         durationDays: 30,
         lifetime: false,
@@ -22,10 +25,11 @@ export async function GET(req: Request) {
         updatedAt: new Date().toISOString(),
       },
       {
-        productId: 'default',
+        productId,
         name: 'Yearly',
         slug: 'yearly',
         price: 4.99,
+        inrPrice: 299,
         currency: 'USD',
         durationDays: 365,
         lifetime: false,
@@ -35,10 +39,11 @@ export async function GET(req: Request) {
         updatedAt: new Date().toISOString(),
       },
       {
-        productId: 'default',
+        productId,
         name: 'Lifetime',
         slug: 'lifetime',
         price: 9.99,
+        inrPrice: 599,
         currency: 'USD',
         durationDays: null,
         lifetime: true,
@@ -52,9 +57,9 @@ export async function GET(req: Request) {
     const batch = writeBatch(db);
 
     for (const plan of initialPlans) {
-      // Use slug as the document ID for easier querying later
-      const docRef = doc(plansRef, plan.slug);
-      batch.set(docRef, plan, { merge: true }); // merge to avoid overwriting if already exists
+      const docId = productId === 'default' ? plan.slug : `${productId}_${plan.slug}`;
+      const docRef = doc(plansRef, docId);
+      batch.set(docRef, { ...plan, id: docId }, { merge: true });
     }
 
     await batch.commit();

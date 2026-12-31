@@ -90,7 +90,8 @@ export async function sendAbandonedCartEmail(
   customerName: string | undefined,
   productName: string,
   planId: string,
-  stage: '1-hour' | '24-hour'
+  stage: '1-hour' | '24-hour',
+  productSlug: string = 'google-chrome-profile-lock'
 ) {
   if (!resend) {
     console.warn('RESEND_API_KEY is not set. Email not sent.');
@@ -100,7 +101,6 @@ export async function sendAbandonedCartEmail(
 
   const name = customerName || 'there';
   const fromEmail = process.env.NEXT_PUBLIC_FROM_EMAIL || 'ahmad@ahmadblogs.com';
-  const productSlug = 'google-chrome-profile-lock';
   const productUrl = `https://www.ahmadblogs.com/products/${productSlug}?coupon=COMEBACK10`;
 
   const subject = stage === '1-hour' 
@@ -256,7 +256,8 @@ export async function sendRenewalReminderEmail(
   productName: string = 'Digital Product',
   planId: string,
   daysLeft: number,
-  couponCode: string = 'RENEW10'
+  couponCode: string = 'RENEW10',
+  productSlug: string = 'google-chrome-profile-lock'
 ) {
   if (!resend) {
     console.warn('RESEND_API_KEY is not set. Email not sent.');
@@ -266,7 +267,6 @@ export async function sendRenewalReminderEmail(
 
   const name = customerName || 'there';
   const fromEmail = process.env.NEXT_PUBLIC_FROM_EMAIL || 'ahmad@ahmadblogs.com';
-  const productSlug = 'google-chrome-profile-lock';
   const productUrl = `https://www.ahmadblogs.com/products/${productSlug}?coupon=${couponCode}`;
 
   let subject = `Renew your ${productName} subscription – 10% OFF inside!`;

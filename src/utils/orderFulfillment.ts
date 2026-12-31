@@ -2,7 +2,7 @@ import type admin from 'firebase-admin';
 import { sendLicenseEmail } from '@/utils/resend';
 import { License, LicenseStatus, Order } from '@/types/license';
 
-export function generateLicenseKey(): string {
+export function generateLicenseKey(productId?: string): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const block = () => {
     let result = '';
@@ -11,7 +11,8 @@ export function generateLicenseKey(): string {
     }
     return result;
   };
-  return `CPLP-${block()}-${block()}-${block()}`;
+  const prefix = productId === 'website-password-protector' ? 'WPP' : 'CPLP';
+  return `${prefix}-${block()}-${block()}-${block()}`;
 }
 
 interface FulfillOrderParams {
@@ -75,7 +76,7 @@ export async function fulfillOrder({
     expiresAt = expirationDate.toISOString();
   }
 
-  const licenseKey = generateLicenseKey();
+  const licenseKey = generateLicenseKey(order.productId);
   const newLicenseRef = db.collection('licenses').doc();
   const now = new Date().toISOString();
 
